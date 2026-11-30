@@ -10,6 +10,7 @@ import RowMenu from '../../shared-parcels/components/RowMenu';
 import StatusPill from '../../shared-parcels/components/StatusPill';
 import { adminStatusVisual, isUnassigned } from '../../shared-parcels/components/statusVisuals';
 import Button from '../../../components/ui/Button';
+import ButtonLink from '../../../components/ui/ButtonLink';
 import { inputClasses } from '../../../components/ui/fieldStyles';
 import { PATHS } from '../../../routes/paths';
 import { useApiData } from '../../shared-parcels/useApiData';
@@ -180,14 +181,10 @@ export default function ParcelListPage() {
             </p>
           </div>
           <div className="flex gap-3">
-            <Button
-              className="bg-brand-800 hover:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-100"
-              disabled
-              title="Adding parcels from the admin portal is not available yet"
-            >
+            <ButtonLink to={PATHS.adminParcelNew} className="bg-brand-800 hover:bg-brand-900">
               <Plus className="size-4" aria-hidden="true" />
               Add Parcel
-            </Button>
+            </ButtonLink>
             <Button
               variant="outline"
               disabled={rows.length === 0}
