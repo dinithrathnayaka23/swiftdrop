@@ -1,11 +1,13 @@
 import type {
   AdminParcelCounts,
   AdminParcelDetail,
+  AdminParcelNote,
   AdminParcelRow,
   CustomerParcelDetail,
   CustomerParcelSummary,
   Paged,
   ParcelsApi,
+  ParcelUpdate,
   StatusCounts,
 } from '../types/parcel';
 import type { BookingApi, BookingConfirmation, FeeEstimate } from '../types/booking';
@@ -49,6 +51,14 @@ const httpParcelsApi: ParcelsApi = {
       }),
     ),
 
+  updateMyParcel: (parcelId: string, update: ParcelUpdate) =>
+    request(() =>
+      apiClient.patch<CustomerParcelDetail>(
+        `/customer/parcels/${encodeURIComponent(parcelId)}`,
+        update,
+      ),
+    ),
+
   getAdminCounts: () => request(() => apiClient.get<AdminParcelCounts>('/admin/parcels/counts')),
 
   listAdminParcels: (filters) =>
@@ -59,6 +69,25 @@ const httpParcelsApi: ParcelsApi = {
       request(() =>
         apiClient.get<AdminParcelDetail>(`/admin/parcels/${encodeURIComponent(parcelId)}`),
       ),
+    ),
+
+  updateAdminParcel: (parcelId: string, update: ParcelUpdate) =>
+    request(() =>
+      apiClient.patch<AdminParcelDetail>(`/admin/parcels/${encodeURIComponent(parcelId)}`, update),
+    ),
+
+  addAdminNote: (parcelId: string, text: string) =>
+    request(() =>
+      apiClient.post<AdminParcelNote>(`/admin/parcels/${encodeURIComponent(parcelId)}/notes`, {
+        text,
+      }),
+    ),
+
+  downloadAdminReceipt: (parcelId: string) =>
+    request(() =>
+      apiClient.get<Blob>(`/admin/parcels/${encodeURIComponent(parcelId)}/receipt`, {
+        responseType: 'blob',
+      }),
     ),
 };
 
